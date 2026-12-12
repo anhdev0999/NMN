@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf4fc">
+<title>PHCN Nhồi máu não | Hồ sơ lượng giá</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M20 7h8v13h13v8H28v13h-8V28H7v-8h13z"/></svg></span>
+      <div><strong>PHCN Nhồi máu não</strong><small>HỒ SƠ LƯỢNG GIÁ LÂM SÀNG</small></div>
+      </div>
+    <div class="header-actions"><span class="local-tag"><span class="local-dot"></span> Lưu cục bộ</span><button id="exportBackup" type="button" class="secondary">↓ Xuất sao lưu JSON</button><button id="importBackupBtn" type="button" class="secondary">↑ Nhập hồ sơ JSON</button><input id="importBackupFile" type="file" accept=".json,application/json" hidden><button id="exportAll" class="primary"><span>↓</span> Xuất Word tất cả</button></div>
+  </div>
+</header>
+<main class="page-shell">
+  <section class="intro">
+    <div class="intro-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> BỘ CÔNG CỤ LƯỢNG GIÁ</div>
+      <h1>Phục hồi chức năng<br> sau nhồi máu não</h1>
+      <p>Nhập đủ từng thang để xem điểm và nhận xét tự động. Kiểm tra kết quả trước khi xác nhận.</p>
+      <div class="hero-tags"><span>● Thần kinh</span><span>● Vận động</span><a href="#catalog" style="font-weight:700;color:#24679f">Chọn thang đo ↓</a></div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-card-top"><span>TIẾN ĐỘ LƯỢNG GIÁ</span><span class="progress-icon">✓</span></div>
+      <div class="progress-number"><strong id="progressText">0/12</strong><span>phiếu đã xác nhận</span></div>
+      <progress id="progress" value="0" max="12"></progress>
+      <div class="progress-foot"><span><i class="legend-dot complete"></i><b id="doneCount">0</b> đã đánh giá</span><span><i class="legend-dot pending"></i><b id="todoCount">12</b> chưa hoàn tất</span></div>
+    </div>
+  </section>
+
+  <section class="patient panel">
+    <div class="sectionhead"><div class="section-title"><span class="section-icon">▣</span><div><h2>Thông tin lần khám</h2><p>Nhập thông tin tối thiểu để nhận diện phiếu đánh giá</p></div></div><button id="reset" class="quiet">↻ Tạo hồ sơ mới</button></div>
+    <div class="patientgrid">
+      <label>Mã bệnh nhân<input id="patientCode" placeholder="VD: BN-001" autocomplete="off"></label>
+      <label>Tuổi (năm)<input id="patientAge" type="number" min="1" max="120" placeholder="Tuổi"></label>
+      <label>Giới tính<select id="patientGender"><option value="">— Chọn —</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select></label>
+      <label>Ngày giờ đánh giá<input id="patientDate" type="datetime-local"></label>
+      <label>Ngày khởi phát<input id="onset" type="date"></label>
+<label>Bên yếu<select id="side"><option value="">Chưa rõ</option><option>Trái</option><option>Phải</option><option>Hai bên</option><option>Không ghi nhận</option></select></label>
+<label>Chẩn đoán / tình trạng<input id="patientDiagnosis" placeholder="Vị trí tổn thương, bệnh kèm…"></label>
+    </div>
+    <label class="inline acute-toggle"><input type="checkbox" id="acute"><span><strong>Chưa ổn định hoặc chưa được phép vận động</strong><small>Hiện cảnh báo và tạm khóa xác nhận các phiếu cần vận động.</small></span></label>
+<label class="inline acute-toggle"><input type="checkbox" id="silent"><span><strong>Người bệnh chưa trả lời bằng lời</strong><small>Hiện gợi ý giao tiếp và ghi nhận qua quan sát, không tự gán điểm.</small></span></label>
+<small class="privacy-note">Chỉ lưu một hồ sơ trong trình duyệt. Xuất JSON trước khi đổi bệnh nhân. Tệp sao lưu không mã hóa. Không nhập thông tin định danh thật trên máy dùng chung.</small>
+  </section>
+
+  <div class="warning" id="safety"><span class="warning-symbol">!</span><div><strong>An toàn trước lượng giá</strong><p>Tạm hoãn thử vận động cho đến khi nhân viên phụ trách xác nhận an toàn. Nếu có yếu mới, giảm ý thức hoặc diễn tiến xấu đột ngột, báo ngay ê-kíp cấp cứu.</p></div></div>
+<div class="workspace">
+    <aside id="catalog" class="sidebar">
+      <div class="asidehead"><div class="sidebar-heading"><div><h2>Danh mục lượng giá</h2><p>Chọn một phiếu để bắt đầu</p></div><span class="folder-count">12</span></div>
+        <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Tìm thang đánh giá…" aria-label="Tìm thang"></div>
+        <select id="filter" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="done">Đã đánh giá</option><option value="todo">Chưa hoàn tất</option><option value="defer">Trì hoãn / không áp dụng</option></select>
+      </div>
+      <nav id="folders" aria-label="Các thang đánh giá"></nav>
+      <div class="sidebar-foot"><span class="mini-shield">✓</span><span>Phiếu đánh giá được lưu trên thiết bị này</span></div>
+    </aside>
+    <section class="panel detail" id="detail" aria-live="polite"></section>
+  </div>
+  <footer><span>PHCN Nhồi máu não v1.1 · Công cụ hỗ trợ học tập và ghi nhận tại giường bệnh</span><span id="storageStatus"></span><span class="copyright-credit">Giao diện gốc · Truong Anh</span><span>Công cụ hỗ trợ ghi nhận; không thay thế phiếu gốc, hướng dẫn chuyên môn hoặc chỉ định của bác sĩ.</span></footer>
+</main>
+</body></html>
